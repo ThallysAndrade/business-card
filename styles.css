@@ -1,0 +1,53 @@
+body {
+    margin: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.avatar {
+    width: 150px;
+}
+
+.card {
+    width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    background: #e0aaff;
+    color: #5a189a;
+    border-bottom: 6px solid #c77dff;
+    border-top: 6px solid #c77dff;
+    border-radius: 4px;
+    box-shadow: 2px 2px 2px rgb(0 0 0 / 25%);
+    text-shadow:
+        1px 1px 2px #3c096c,
+        0 0 0.6em blue,
+        0 0 0.2em blue;
+}
+
+.location {
+  position: relative; /* Required for absolute positioning of the city */
+}
+
+.city {
+  position: absolute;
+  top: 130%; /* Places 'São Paulo' below 'SP' */
+  left: 0;
+  background: #9d4edd;
+  border: 2px solid #240046; /* Optional background/border for the city label */
+  padding: 4px; /* Small padding for better readability */
+  font-size: 14px;
+  visibility: hidden; /* Hidden by default */
+  opacity: 0; /* Starts invisible */
+  transform: translateY(-10px); /* Starts slightly above for slide-in effect */
+  transition: opacity 0.5s ease, transform 0.5s ease; /* Smooth fade and slide animation */
+}
+
+
+.state:hover + .city {
+    /* Show the city name when hovering over the state */
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
